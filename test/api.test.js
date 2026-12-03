@@ -86,6 +86,37 @@ test("POST /dishes rejects invalid dish data", async () => {
     })
   });
 
+  test("PUT /dishes/1 updates Poha", async () => {
+  const response = await fetch(`${baseUrl}/dishes/1`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      name: "Poha",
+      price: 45,
+      veg: true
+    })
+  });
+
+  const dish = await response.json();
+
+  assert.equal(response.status, 200);
+  assert.equal(dish.price, 45);
+});
+
+test("DELETE /dishes/2 removes Sabudana Khichdi from menu", async () => {
+  const response = await fetch(`${baseUrl}/dishes/2`, {
+    method: "DELETE"
+  });
+
+  assert.equal(response.status, 204);
+
+  const checkResponse = await fetch(`${baseUrl}/dishes/2`);
+
+  assert.equal(checkResponse.status, 404);
+});
+
   assert.equal(response.status, 400);
 
   const result = await response.json();
